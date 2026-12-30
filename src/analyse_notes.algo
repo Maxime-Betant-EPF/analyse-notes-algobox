@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Analyse d'une série de notes sur 20 : saisie contrôlée, moyenne, minimum, maximum, tri et médiane." courant="DEBUT_ALGORITHME" />
+    <description texte="Analyse d'une série de notes sur 20 : saisie contrôlée, moyenne, minimum, maximum, tri, médiane, écart type et taux de réussite." courant="DEBUT_ALGORITHME" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables" >
@@ -15,6 +15,10 @@
         <item algoitem="j EST_DU_TYPE NOMBRE" code="1#NOMBRE#j" />
         <item algoitem="temp EST_DU_TYPE NOMBRE" code="1#NOMBRE#temp" />
         <item algoitem="mediane EST_DU_TYPE NOMBRE" code="1#NOMBRE#mediane" />
+        <item algoitem="sommecarres EST_DU_TYPE NOMBRE" code="1#NOMBRE#sommecarres" />
+        <item algoitem="ecarttype EST_DU_TYPE NOMBRE" code="1#NOMBRE#ecarttype" />
+        <item algoitem="nbreussite EST_DU_TYPE NOMBRE" code="1#NOMBRE#nbreussite" />
+        <item algoitem="taux EST_DU_TYPE NOMBRE" code="1#NOMBRE#taux" />
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
         <item algoitem="//Etape 1 : saisie controlee des notes" code="19#Etape 1 : saisie controlee des notes" />
@@ -88,6 +92,21 @@
                 <item algoitem="FIN_SINON" code="11#finsinon" />
             </item>
         </item>
+        <item algoitem="//Etape 5 : ecart type et taux de reussite" code="19#Etape 5 : ecart type et taux de reussite" />
+        <item algoitem="sommecarres PREND_LA_VALEUR 0" code="5#sommecarres#0#pasliste" />
+        <item algoitem="nbreussite PREND_LA_VALEUR 0" code="5#nbreussite#0#pasliste" />
+        <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n" >
+            <item algoitem="DEBUT_POUR" code="13#debutpour" />
+            <item algoitem="sommecarres PREND_LA_VALEUR sommecarres+pow(notes[i]-moyenne,2)" code="5#sommecarres#sommecarres+pow(notes[i]-moyenne,2)#pasliste" />
+            <item algoitem="SI (notes[i]&gt;=10) ALORS" code="6#notes[i]&gt;=10" >
+                <item algoitem="DEBUT_SI" code="7#debutsi" />
+                <item algoitem="nbreussite PREND_LA_VALEUR nbreussite+1" code="5#nbreussite#nbreussite+1#pasliste" />
+                <item algoitem="FIN_SI" code="8#finsi" />
+            </item>
+            <item algoitem="FIN_POUR" code="14#finpour" />
+        </item>
+        <item algoitem="ecarttype PREND_LA_VALEUR sqrt(sommecarres/n)" code="5#ecarttype#sqrt(sommecarres/n)#pasliste" />
+        <item algoitem="taux PREND_LA_VALEUR 100*nbreussite/n" code="5#taux#100*nbreussite/n#pasliste" />
         <item algoitem="//Affichage des resultats" code="19#Affichage des resultats" />
         <item algoitem="AFFICHER &quot;Notes triees : &quot;" code="4#Notes triees : #0" />
         <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n" >
@@ -105,6 +124,10 @@
         <item algoitem="AFFICHER maxi" code="3#maxi#1#pasliste" />
         <item algoitem="AFFICHER &quot;Mediane : &quot;" code="4#Mediane : #0" />
         <item algoitem="AFFICHER mediane" code="3#mediane#1#pasliste" />
+        <item algoitem="AFFICHER &quot;Ecart type : &quot;" code="4#Ecart type : #0" />
+        <item algoitem="AFFICHER ecarttype" code="3#ecarttype#1#pasliste" />
+        <item algoitem="AFFICHER &quot;Taux de reussite en % : &quot;" code="4#Taux de reussite en % : #0" />
+        <item algoitem="AFFICHER taux" code="3#taux#1#pasliste" />
     </item>
     <item algoitem="FIN_ALGORITHME" code="102#finalgo" />
 </Algo>
