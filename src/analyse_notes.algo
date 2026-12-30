@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description texte="Analyse d'une série de notes sur 20 : moyenne, minimum et maximum." courant="DEBUT_ALGORITHME" />
+    <description texte="Analyse d'une série de notes sur 20 : saisie contrôlée, moyenne, minimum et maximum." courant="DEBUT_ALGORITHME" />
     <fonction fctcode="" fctetat="inactif" />
     <repere repetat="inactif" repcode="-10#10#-10#10#2#2" />
     <item algoitem="VARIABLES" code="100#declarationsvariables" >
@@ -14,11 +14,23 @@
         <item algoitem="maxi EST_DU_TYPE NOMBRE" code="1#NOMBRE#maxi" />
     </item>
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo" >
-        <item algoitem="//Etape 1 : saisie des notes" code="19#Etape 1 : saisie des notes" />
+        <item algoitem="//Etape 1 : saisie controlee des notes" code="19#Etape 1 : saisie controlee des notes" />
         <item algoitem="LIRE n" code="2#n#pasliste" />
+        <item algoitem="TANT_QUE (n&lt;1 OU n!=floor(n)) FAIRE" code="15#n&lt;1 OU n!=floor(n)" >
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+            <item algoitem="AFFICHER &quot;Le nombre de notes doit etre un entier superieur ou egal a 1.&quot;" code="4#Le nombre de notes doit etre un entier superieur ou egal a 1.#1" />
+            <item algoitem="LIRE n" code="2#n#pasliste" />
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+        </item>
         <item algoitem="POUR i ALLANT_DE 1 A n" code="12#i#1#n" >
             <item algoitem="DEBUT_POUR" code="13#debutpour" />
             <item algoitem="LIRE note" code="2#note#pasliste" />
+            <item algoitem="TANT_QUE (note&lt;0 OU note&gt;20) FAIRE" code="15#note&lt;0 OU note&gt;20" >
+                <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque" />
+                <item algoitem="AFFICHER &quot;Une note doit etre comprise entre 0 et 20.&quot;" code="4#Une note doit etre comprise entre 0 et 20.#1" />
+                <item algoitem="LIRE note" code="2#note#pasliste" />
+                <item algoitem="FIN_TANT_QUE" code="17#fintantque" />
+            </item>
             <item algoitem="notes[i] PREND_LA_VALEUR note" code="5#notes#note#i" />
             <item algoitem="FIN_POUR" code="14#finpour" />
         </item>
